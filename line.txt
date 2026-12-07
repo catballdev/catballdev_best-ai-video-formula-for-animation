@@ -1,0 +1,33 @@
+AI ANIMATION VIDEO FORMULA — LOCKED & REPEATABLE
+
+1. PROMPT TEMPLATE
+[SHOT & CAMERA], [LOCKED CHARACTER STRING], [ACTION & EMOTION], [SETTING & PROP STATE], [STYLE & LIGHTING], [ASPECT & FPS]. Negative: morphing, extra limbs, flicker, text, style drift.
+
+2. TOOL CHAIN & SETTINGS
+- Sheet/Keyframes (Flux.1 Dev / SDXL): 1080x1920 (9:16), Steps 28, CFG 5.5, Seed 428910, Ref weight 0.85.
+- Image-to-Video (Kling 1.6 Pro / Runway Gen-3): 1080x1920, 24fps, 5s, Motion 4/10, Cam 2/10, Seed 428910, Start-Frame Lock ON.
+- Audio (ElevenLabs + Suno/Udio): Locked Voice ID (Stability 0.75, Similarity 0.85), 48kHz WAV.
+- Master (DaVinci Resolve / FFmpeg): 1080x1920, 24fps, H.264 High@L4.1, AAC 320kbps, -14 LUFS.
+
+3. THE THREE LOCKS
+- Character Lock: Build a 3-view character sheet (front/side/3-4) on neutral gray with Seed 428910. Carry that Reference Image (weight 0.85) and the identical character description verbatim into every scene.
+- Sound Lock: Assign one Voice ID per character. Lock a 3-layer mix: Ambience (-22 LUFS), spot SFX (-12 LUFS), and one continuous Music plan (-18 LUFS, ducked -4 dB under voice).
+- Visual Quality Lock: Fix 9:16 (1080x1920), 24fps, one style ("Pixar-style 3D, soft warm lighting"), and smooth motion (Motion 4/10, gentle easing, no whip-pans) to stop jitter.
+
+4. WORKFLOW STEP BY STEP
+1. Render and lock the 3-view character sheet (Seed 428910); export hero ref PNG.
+2. Render each scene's start keyframe using Prompt Template + hero ref + Seed 428910.
+3. Animate each keyframe in I2V (24fps, Motion 4/10) with Start-Frame Lock ON.
+4. Generate locked voice, spot SFX, and one continuous music stem; sync at 24fps.
+5. Verify character silhouette, colors, and loudness; export final MP4.
+
+5. EXAMPLE: MILO THE ORANGE CAT AND THE RAIN LANTERN
+- Character Lock: "Milo, a small orange tabby cat with big green eyes and a blue knitted scarf" + Seed 428910 + Ref milo_sheet.png.
+- Sound Lock: Soft rain (-22 LUFS), gentle 72 BPM piano (-18 LUFS), Milo's warm meow (Voice ID milo_warm_v1, -10 LUFS).
+- Quality Lock: 9:16 (1080x1920), 24fps, Pixar-style 3D, soft warm lighting, Motion 4/10.
+- Scene 1: "Medium tracking shot, [Milo], padding down wet cobbles in gentle rain, lantern unlit, [Quality Lock]." Audio: soft rain, paw taps, quiet meow.
+- Scene 2: "Close-to-medium shot, [Milo], green eyes wide as the lantern blooms warm gold and rain turns to sparkles, [Quality Lock]." Audio: warm chime, rising piano, warm meow.
+- Scene 3: "Medium wide shot, [Milo], lifting the warm gold lantern with friends huddled under one big umbrella, [Quality Lock]." Audio: piano cadence, rain on canvas, warm meow.
+
+6. SCENE-TO-SCENE CONSISTENCY
+Carry four anchors across cuts: (1) lock character text, Seed 428910, and milo_sheet.png; (2) feed Scene N's last frame into Scene N+1; (3) freeze 9:16, 24fps, Motion 4/10; (4) run rain and piano stems across 6-frame fades—so Milo ends with one scarf, not five extra tails.
